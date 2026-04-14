@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algo-Vista Pathfinding Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-gradient"></div>
+    
+    <div class="container">
+        <header>
+            <h1 class="title">🗺️ Algo-Vista</h1>
+            <p class="subtitle">Interactive Pathfinding Visualizer</p>
+        </header>
+
+        <div class="controls-section">
+            <div class="algo-buttons">
+                <button class="btn btn-primary" onclick="bfs()" id="bfsBtn">
+                    <span class="btn-icon">⚡</span> BFS
+                </button>
+                <button class="btn btn-primary" onclick="dijkstra()" id="dijkstraBtn">
+                    <span class="btn-icon">📊</span> Dijkstra
+                </button>
+                <button class="btn btn-primary" onclick="astar()" id="astarBtn">
+                    <span class="btn-icon">🎯</span> A*
+                </button>
+            </div>
+
+            <div class="utility-buttons">
+                <button class="btn btn-secondary" onclick="generateMaze()" id="mazeBtn">
+                    <span class="btn-icon">🌀</span> Maze
+                </button>
+                <button class="btn btn-secondary" onclick="toggleVisited()" id="toggleBtn">
+                    <span class="btn-icon">👁️</span> <span id="toggleText">Hide Visited</span>
+                </button>
+                <button class="btn btn-danger" onclick="resetGrid()" id="resetBtn">
+                    <span class="btn-icon">🔄</span> Reset
+                </button>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <span id="algorithmStatus" class="status-text">Ready to run</span>
+        </div>
+
+        <div class="legend-container">
+            <div class="legend-item">
+                <div class="legend-color start-color"></div>
+                <span>Start</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color end-color"></div>
+                <span>End</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color wall-color"></div>
+                <span>Wall</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color visited-color"></div>
+                <span>Visited</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color path-color"></div>
+                <span>Path</span>
+            </div>
+        </div>
+
+        <div id="grid-container"></div>
+
+        <div class="instructions">
+            <p>💡 <strong>How to use:</strong> Click cells to create walls, drag start (🟢) and end (🔴) nodes</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
